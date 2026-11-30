@@ -23,8 +23,9 @@ jobs:
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          persist-credentials: false
           # Full history so the base...head diff works regardless of PR age.
           fetch-depth: 0
 
@@ -43,20 +44,22 @@ jobs:
       BUNDLES: ${{ needs.detect-bundle-changes.outputs.bundles }}
     steps:
       - name: Checkout aptos-core
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          persist-credentials: false
           repository: aptos-labs/aptos-core
           ref: main
 
       # Nested inside the aptos-core checkout; must run after it, since
       # checking out into the workspace root deletes existing contents.
       - name: Checkout the PR
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          persist-credentials: false
           path: aptos-networks
 
       - name: Rust setup
-        uses: aptos-labs/aptos-core/.github/actions/rust-setup@main
+        uses: aptos-labs/aptos-core/.github/actions/rust-setup@606f955eaffbff099c67d8160d4fbd7e6aeb2cea # main
         with:
           ADDITIONAL_KEY: verify-release-bundles
 
